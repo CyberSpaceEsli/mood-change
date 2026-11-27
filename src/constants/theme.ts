@@ -17,6 +17,8 @@ export const colors = {
   yellowOutline: '#F7F1DF', // info box outline, slightly darker than the box
   yellowSoft: '#FFF9E6', // nearly white yellow, info box icon box
   yellowLight:'#FAE6A8', // start of the step counter gradient
+  field: '#F9F8F2', // text input background
+  fieldOutline: '#E9E8E1', // text input outline
   ink900: '#1B3A40',
   ink600: '#3C5558',
   ink300: '#3B6F60',

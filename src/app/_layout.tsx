@@ -19,6 +19,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { LoadingScreen } from '@/components/LoadingScreen';
 import { colors } from '@/constants/theme';
+import { AgreementsProvider } from '@/context/AgreementsContext';
 
 // Keep the splash screen visible until the fonts are ready.
 SplashScreen.preventAutoHideAsync();
@@ -47,6 +48,7 @@ export default function RootLayout() {
   }
 
   return (
+    <AgreementsProvider>
     <View style={styles.root}>
       <Stack
         screenOptions={{
@@ -61,11 +63,13 @@ export default function RootLayout() {
         <Stack.Screen name="index" options={{ animation: 'none' }} />
         <Stack.Screen name="feedback" options={{ animation: 'none' }} />
         <Stack.Screen name="content" options={{ animation: 'none' }} />
+        <Stack.Screen name="talk" options={{ animation: 'none' }} />
         <Stack.Screen name="calm" options={{ animation: 'none' }} />
       </Stack>
       <StatusBar style="dark" />
       {showLoading && <LoadingScreen onFinish={() => setShowLoading(false)} />}
     </View>
+    </AgreementsProvider>
   );
 }
 

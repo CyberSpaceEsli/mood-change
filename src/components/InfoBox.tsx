@@ -21,7 +21,7 @@ export function InfoBox({ Icon, text, subText }: InfoBoxProps) {
         <AppText variant="labelBig" numberOfLines={1} style={styles.text}>
           {text}
         </AppText>
-        <AppText variant="small" numberOfLines={1} style={styles.subText}>
+        <AppText variant="small" style={styles.subText}>
           {subText}
         </AppText>
       </View>

@@ -5,7 +5,7 @@ import CheckSvg from '../../assets/icons/check.svg';
 import { AppText } from '@/components/AppText';
 import { colors } from '@/constants/theme';
 
-const steps = [
+const defaultSteps = [
   { letter: 'R', title: 'Recognise' },
   { letter: 'A', title: 'Allow' },
   { letter: 'I', title: 'Investigate' },
@@ -13,14 +13,16 @@ const steps = [
 ];
 
 type ProcessNavProps = {
-  step: number; // current step, 1 to 4 (5 = all steps finished)
+  step: number; // current step, 1 to steps.length (steps.length + 1 = all steps finished)
+  steps?: { letter: string; title: string }[];
 };
 
-export function ProcessNav({ step }: ProcessNavProps) {
+export function ProcessNav({ step, steps = defaultSteps }: ProcessNavProps) {
+  const columnWidth = 100 / steps.length; // every step gets an equal column, in %
   return (
     <View style={styles.row}>
-      <View style={styles.line} />
-      <View style={[styles.lineDone, { width: `${(Math.min(step - 1, steps.length - 1) / (steps.length - 1)) * 75}%` }]} />
+      <View style={[styles.line, { left: `${columnWidth / 2}%`, right: `${columnWidth / 2}%` }]} />
+      <View style={[styles.lineDone, { width: `${(Math.min(step - 1, steps.length - 1) / (steps.length - 1)) * (100 - columnWidth)}%`, left: `${columnWidth / 2}%` }]} />
       {steps.map(({ letter, title }, index) => {
         const isActive = index + 1 === step;
         const isDone = index + 1 < step;
