@@ -15,7 +15,7 @@ export function NurtureContent() {
   return (
     <View style={styles.container}>
       <ProcessIntro step={4} title="Nurture" text="Switch back to love." />
-      <InfoBox Icon={TogetherSvg} text="Continue together," subText="with the next actions." />
+      <InfoBox Icon={TogetherSvg} text="Both Ready?" subText="Continue together with next actions." />
       <LoveAffirmations />
       <LetGoCard
         title="Let Go"

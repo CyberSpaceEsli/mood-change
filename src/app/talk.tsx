@@ -21,12 +21,13 @@ export default function TalkScreen() {
   // back goes one step back inside the talk, and leaves it from the first step
   const [agreeing, setAgreeing] = useState(false); // step 3, reached from either role
   const [takeaway, setTakeaway] = useState('');
+  const [noAgreement, setNoAgreement] = useState(false);
 
   const { addAgreement } = useAgreements();
 
-  // saves the takeaway and returns to the Content screen, where it shows up in the list
+  // saves the takeaway, if there is one, and returns to the Content screen, where it shows up in the list
   const save = () => {
-    addAgreement(takeaway.trim(), values.topic.trim() || 'Our talk');
+    if (!noAgreement) addAgreement(takeaway.trim(), values.topic.trim() || 'Our talk');
     router.back();
   };
 
@@ -50,13 +51,20 @@ export default function TalkScreen() {
               CONTENT
             </AppText>
           </View>
-          <AppText variant="heroQuestion">Talk it through</AppText>
+          {/* <AppText variant="heroQuestion">Talk it through</AppText> */}
         </View>
         <TalkSteps step={agreeing ? 3 : role ? 2 : 1} />
-        {agreeing && <TalkAgree topic={values.topic} takeaway={takeaway} onChange={setTakeaway} onSave={save} />}
+        {agreeing && (
+          <TalkAgree
+            takeaway={takeaway}
+            onChange={setTakeaway}
+            noAgreement={noAgreement}
+            onNoAgreementChange={setNoAgreement}
+            onSave={save}
+          />
+        )}
         {!agreeing && role === 'speaker' && (
           <TalkSpeaker
-            topic={values.topic}
             wish={values.noWish ? '' : values.wish}
             onSwitch={() => setRole('listener')}
             onSettle={() => setAgreeing(true)}
@@ -64,7 +72,6 @@ export default function TalkScreen() {
         )}
         {!agreeing && role === 'listener' && (
           <TalkListener
-            topic={values.topic}
             onSwitch={() => setRole('speaker')}
             onSettle={() => setAgreeing(true)}
           />

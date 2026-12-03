@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { AppText } from '@/components/AppText';
 import { CheckBox } from '@/components/CheckBox';
-import { colors, fonts } from '@/constants/theme';
+import { OtherInputSheet } from '@/components/OtherInputSheet';
+import { colors } from '@/constants/theme';
 
 const emotions = ['Irritated', 'Overwhelmed', 'Angry', 'Anxious', 'Disconnected'];
 
@@ -14,7 +15,8 @@ type EmotionOptionProps = {
 
 export function EmotionOption({ onChange }: EmotionOptionProps) {
   const [selected, setSelected] = useState<string[]>([]);
-  const [other, setOther] = useState<string | null>(null); // null: "Other..." not opened yet
+  const [other, setOther] = useState(''); // own answer, '' if none
+  const [editing, setEditing] = useState(false);
 
   const update = (next: string[]) => {
     setSelected(next);
@@ -23,6 +25,13 @@ export function EmotionOption({ onChange }: EmotionOptionProps) {
 
   const toggle = (emotion: string) =>
     update(selected.includes(emotion) ? selected.filter((e) => e !== emotion) : [...selected, emotion]);
+
+  const saveOther = (text: string) => {
+    setOther(text);
+    setEditing(false);
+    const rest = selected.filter((e) => emotions.includes(e));
+    update(text ? [...rest, text] : rest);
+  };
 
   const cells = [
     ...emotions.map((emotion) => {
@@ -42,8 +51,8 @@ export function EmotionOption({ onChange }: EmotionOptionProps) {
         </Pressable>
       );
     }),
-    other === null ? (
-      <Pressable key="other" onPress={() => setOther('')} accessibilityRole="button" style={styles.option}>
+    other === '' ? (
+      <Pressable key="other" onPress={() => setEditing(true)} accessibilityRole="button" style={styles.option}>
         <View style={styles.plusBox}>
           <Svg width={12} height={12} viewBox="0 0 12 12">
             <Path d="M6 1.5v9M1.5 6h9" stroke={colors.forest} strokeWidth={1.6} strokeLinecap="round" />
@@ -54,21 +63,18 @@ export function EmotionOption({ onChange }: EmotionOptionProps) {
         </AppText>
       </Pressable>
     ) : (
-      <View key="other" style={[styles.option, other.trim() !== '' && styles.optionChecked]}>
-        <CheckBox checked={other.trim() !== ''} size={26} radius={6} />
-        <TextInput
-          autoFocus
-          value={other}
-          onChangeText={(text) => {
-            setOther(text);
-            const rest = selected.filter((e) => emotions.includes(e));
-            update(text.trim() ? [...rest, text.trim()] : rest);
-          }}
-          placeholder="Other..."
-          placeholderTextColor={colors.ink600}
-          style={styles.input}
-        />
-      </View>
+      <Pressable
+        key="other"
+        onPress={() => setEditing(true)}
+        accessibilityRole="button"
+        accessibilityLabel={`${other}, edit`}
+        style={[styles.option, styles.optionChecked]}
+      >
+        <CheckBox checked size={26} radius={6} />
+        <AppText variant="label" numberOfLines={1} style={styles.text}>
+          {other}
+        </AppText>
+      </Pressable>
     ),
   ];
 
@@ -87,6 +93,7 @@ export function EmotionOption({ onChange }: EmotionOptionProps) {
           </View>
         ))}
       </View>
+      {editing && <OtherInputSheet title="Name your emotion" initialValue={other} onDone={saveOther} />}
     </View>
   );
 }
@@ -133,12 +140,5 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     borderWidth: 1,
     borderColor: colors.forest,
-  },
-  input: {
-    flex: 1,
-    padding: 0,
-    fontFamily: fonts.inter.medium,
-    fontSize: 14,
-    color: colors.ink900,
   },
 });

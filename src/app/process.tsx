@@ -59,6 +59,7 @@ export default function ProcessScreen() {
         {width > 0 && (
           <ScrollView
             ref={scrollRef}
+            keyboardShouldPersistTaps="handled"
             horizontal
             pagingEnabled
             showsHorizontalScrollIndicator={false}
@@ -67,7 +68,7 @@ export default function ProcessScreen() {
             onMomentumScrollEnd={onScrollEnd}
           >
             {pages.map((page, i) => (
-              <ScrollView key={i} style={{ width }} contentContainerStyle={styles.page}>
+              <ScrollView key={i} style={{ width }} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
                 {page}
               </ScrollView>
             ))}

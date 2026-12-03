@@ -1,6 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import ChevronSvg from '../../assets/icons/chevron-right.svg';
 import TalkSvg from '../../assets/icons/talk.svg';
 
 import { AppText } from '@/components/AppText';
@@ -13,23 +12,23 @@ type TalkCardProps = {
 export function TalkCard({ onStart }: TalkCardProps) {
   return (
     <View style={styles.card}>
-      <View style={styles.row}>
-        <View style={styles.iconCircle}>
-          <TalkSvg width={24} height={24} color={colors.white} />
-        </View>
-        <View style={styles.texts}>
-          <AppText variant="titleSmall">Talk it through</AppText>
-          <AppText variant="titleIntro" style={styles.subText}>
-            Topic · Talk · Agree, in 10 minutes
-          </AppText>
-        </View>
+      {/* first child, so it stays behind the texts; the card clips what reaches past its edge */}
+      <View style={styles.bubbles}>
+        <TalkSvg width="145%" height="100%" preserveAspectRatio="xMinYMid meet" color={colors.background} />
+      </View>
+
+      <View style={styles.texts}>
+         <AppText variant="heroIntro">CONTENT · 3 STEPS</AppText>
+        <AppText variant="heroQuestion">{'Ready to talk\nit through?'}</AppText>
+        <AppText variant="heroText" style={styles.text}>
+          {'Topic · Talk · Agree.\n With in 10 minutes.'}
+        </AppText>
       </View>
 
       <Pressable style={styles.button} onPress={onStart} accessibilityRole="button">
         <AppText variant="heroButtonText" style={styles.buttonText}>
-          Start the talk
+          Start talking
         </AppText>
-        <ChevronSvg width={16} height={16} color={colors.yellow} />
       </Pressable>
     </View>
   );
@@ -37,44 +36,47 @@ export function TalkCard({ onStart }: TalkCardProps) {
 
 const styles = StyleSheet.create({
   card: {
-    gap: 16, // space between the text row and the button
-    padding: 18,
+    height: 238,
+    overflow: 'hidden',
+    alignItems: 'flex-start', // the button is only as wide as its content
+    gap: 13, // space between the text and the button, as in the HeroCard
+    paddingTop: 24, // HeroCard's 25 and 12, less the 1px border
+    paddingBottom: 11,
+    paddingHorizontal: 22,
     borderRadius: 26,
-    backgroundColor: colors.white,
+    backgroundColor: colors.mint,
     borderWidth: 1,
     borderColor: colors.outline,
-    boxShadow: '0px 4px 12px 1px rgba(27, 58, 64, 0.04)', // same shadow as the HeroCard
+    boxShadow: '0px 4px 12px 1px rgba(27, 58, 64, 0.04)'
   },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  iconCircle: {
-    width: 48,
-    height: 48,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 24,
-    backgroundColor: colors.forest,
+  bubbles: {
+    position: 'absolute', // right part of the card only, clear of the texts
+    top: 22,
+    bottom: 38, // same height as before, moved up
+    right: 34,
+    width: '40%',
   },
   texts: {
-    flex: 1,
-    gap: 2, // space between the two text lines
+    gap: 5,
   },
-  subText: {
+  text: {
+    marginTop: 6,
+  },
+  intro: {
+    letterSpacing: 0.6,
     color: colors.ink600,
   },
   button: {
+    width: 132,
     height: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
     borderRadius: 20,
     backgroundColor: colors.forest,
     borderWidth: 1,
     borderColor: colors.whiteOutline,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 9,
   },
   buttonText: {
     color: colors.white,

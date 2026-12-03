@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import WindSvg from '../../assets/icons/wind.svg';
 
-import { AgreedTakeaways } from '@/components/AgreedTakeaways';
+import { Agreements } from '@/components/Agreements';
 import { AppHeader } from '@/components/AppHeader';
 import { AppText } from '@/components/AppText';
 import { InfoBox } from '@/components/InfoBox';
@@ -18,20 +18,20 @@ export default function ContentScreen() {
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content}>
         <AppHeader />
-        <View style={styles.title}>
+        {/* <View style={styles.title}>
           <AppText variant="titleIntro" style={styles.label}>
             CONTENT
           </AppText>
           <AppText variant="heroQuestion">Topic talk</AppText>
-        </View>
+        </View> */}
         <View style={styles.sections}>
           <TalkCard onStart={() => router.push('/talk')} />
           <InfoBox
             Icon={WindSvg}
-            text="Check inner calm"
-            subText="Only start the talk when emotions are low."
+            text="Check inner mood."
+            subText="Only start a talk when emotions are calm."
           />
-          <AgreedTakeaways agreements={agreements} />
+          <Agreements agreements={agreements} />
         </View>
       </ScrollView>
       <TabBar />
@@ -56,6 +56,6 @@ const styles = StyleSheet.create({
     color: colors.ink600,
   },
   sections: {
-    gap: 24, // space between TalkCard, InfoBox and the takeaways
+    gap: 32, // space between TalkCard, InfoBox and the takeaways
   },
 });

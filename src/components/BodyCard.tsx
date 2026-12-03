@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import HumanBodySvg from '../../assets/icons/human-body.svg';
 
 import { AppText } from '@/components/AppText';
 import { CheckBox } from '@/components/CheckBox';
-import { colors, fonts } from '@/constants/theme';
+import { OtherInputSheet } from '@/components/OtherInputSheet';
+import { colors } from '@/constants/theme';
 
 const parts = ['Head', 'Heart', 'Stomach'];
 
@@ -16,7 +17,8 @@ type BodyCardProps = {
 
 export function BodyCard({ onChange }: BodyCardProps) {
   const [selected, setSelected] = useState<string[]>([]);
-  const [other, setOther] = useState<string | null>(null); // null: "Other..." not opened yet
+  const [other, setOther] = useState(''); // own answer, '' if none
+  const [editing, setEditing] = useState(false);
 
   const update = (next: string[]) => {
     setSelected(next);
@@ -25,6 +27,13 @@ export function BodyCard({ onChange }: BodyCardProps) {
 
   const toggle = (part: string) =>
     update(selected.includes(part) ? selected.filter((p) => p !== part) : [...selected, part]);
+
+  const saveOther = (text: string) => {
+    setOther(text);
+    setEditing(false);
+    const rest = selected.filter((p) => parts.includes(p));
+    update(text ? [...rest, text] : rest);
+  };
 
   const cells = [
     ...parts.map((part) => {
@@ -44,8 +53,8 @@ export function BodyCard({ onChange }: BodyCardProps) {
         </Pressable>
       );
     }),
-    other === null ? (
-      <Pressable key="other" onPress={() => setOther('')} accessibilityRole="button" style={styles.option}>
+    other === '' ? (
+      <Pressable key="other" onPress={() => setEditing(true)} accessibilityRole="button" style={styles.option}>
         <View style={styles.plusBox}>
           <Svg width={10} height={10} viewBox="0 0 12 12">
             <Path d="M6 1.5v9M1.5 6h9" stroke={colors.forest} strokeWidth={1.6} strokeLinecap="round" />
@@ -56,21 +65,18 @@ export function BodyCard({ onChange }: BodyCardProps) {
         </AppText>
       </Pressable>
     ) : (
-      <View key="other" style={[styles.option, other.trim() !== '' && styles.optionChecked]}>
-        <CheckBox checked={other.trim() !== ''} size={22} radius={6} checkedBackground={colors.white} checkedBorderColor={colors.forest} />
-        <TextInput
-          autoFocus
-          value={other}
-          onChangeText={(text) => {
-            setOther(text);
-            const rest = selected.filter((p) => parts.includes(p));
-            update(text.trim() ? [...rest, text.trim()] : rest);
-          }}
-          placeholder="Other..."
-          placeholderTextColor={colors.ink600}
-          style={styles.input}
-        />
-      </View>
+      <Pressable
+        key="other"
+        onPress={() => setEditing(true)}
+        accessibilityRole="button"
+        accessibilityLabel={`${other}, edit`}
+        style={[styles.option, styles.optionChecked]}
+      >
+        <CheckBox checked size={22} radius={6} checkedBackground={colors.white} checkedBorderColor={colors.forest} />
+        <AppText variant="label" numberOfLines={1} style={styles.text}>
+          {other}
+        </AppText>
+      </Pressable>
     ),
   ];
 
@@ -88,6 +94,7 @@ export function BodyCard({ onChange }: BodyCardProps) {
           <View style={styles.row}>{cells.slice(2)}</View>
         </View>
       </View>
+      {editing && <OtherInputSheet title="Where do you feel it in your body?" initialValue={other} onDone={saveOther} />}
     </View>
   );
 }
@@ -148,12 +155,5 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     borderWidth: 1,
     borderColor: colors.forest,
-  },
-  input: {
-    flex: 1,
-    padding: 0,
-    fontFamily: fonts.inter.medium,
-    fontSize: 14,
-    color: colors.ink900,
   },
 });

@@ -2,64 +2,65 @@ import type { FC, ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { SvgProps } from 'react-native-svg';
 
-import BookmarkSvg from '../../assets/icons/bookmark.svg';
+import ChevronSvg from '../../assets/icons/chevron-right.svg';
+import InfoSvg from '../../assets/icons/info.svg';
 import SwapSvg from '../../assets/icons/swap.svg';
 
 import { AppText } from '@/components/AppText';
 import { InfoBox } from '@/components/InfoBox';
-import { TopicSummary } from '@/components/TopicSummary';
 import { colors } from '@/constants/theme';
 
 type TalkRoleProps = {
-  topic: string;
-  roleLabel: string; // e.g. "YOU ARE THE SPEAKER"
+  roleLabel: string; // e.g. "You are the speaker"
   Icon: FC<SvgProps>; // role icon in the big circle
-  labelIcon?: FC<SvgProps>; // icon in the small circle next to the role label, defaults to Icon
   headerRight?: ReactNode; // next to the big circle, e.g. the timer
-  info: { Icon: FC<SvgProps>; text: string; subText: string };
+  info?: { Icon: FC<SvgProps>; text: string; subText: string }; // without it there is no info box
+  firstStep?: { label: string; text: string }; // heading and line before the section
   sectionLabel: string;
   sectionHint?: string; // small text on the right of the section label
+  sectionText?: string; // line under the section label
   boxed?: boolean; // wraps the children in the mint box (default), otherwise they are shown as they are
   children: ReactNode; // below the section label
+  footer?: ReactNode; // below the mint box
   switchLabel?: string; // without it the switch button is hidden
   onSwitch?: () => void;
   mainLabel?: string;
-  MainIcon?: FC<SvgProps>;
+  mainArrow?: boolean; // arrow on the right of the main button label
   onMain?: () => void;
   mainDisabled?: boolean;
 };
 
-// The layout both roles share: topic, role label, one white card and the switch button.
+// The layout both roles share: role label, info box, one white card and the switch button.
 export function TalkRole({
-  topic,
   roleLabel,
   Icon,
-  labelIcon: LabelIcon = Icon,
   headerRight,
   info,
+  firstStep,
   sectionLabel,
   sectionHint,
+  sectionText,
   boxed = true,
   children,
+  footer,
   switchLabel,
   onSwitch,
-  mainLabel = 'Settle agreement',
-  MainIcon = BookmarkSvg,
+  mainLabel = 'Agree to finish',
+  mainArrow = true,
   onMain,
   mainDisabled = false,
 }: TalkRoleProps) {
   return (
     <View style={styles.screen}>
-      {topic.trim() !== '' && <TopicSummary topic={topic.trim()} />}
 
       <View style={styles.role}>
-        <View style={styles.roleIcon}>
-          <LabelIcon width={12} height={12} color={colors.white} />
-        </View>
-        <AppText variant="titleIntro" style={styles.label}>
+        <InfoSvg width={14} height={14} color={colors.ink900} />
+        <AppText variant="label" style={styles.label}>
           {roleLabel}
         </AppText>
       </View>
+
+      {info && <InfoBox Icon={info.Icon} text={info.text} subText={info.subText} />}
 
       <View style={styles.card}>
         <View style={styles.top}>
@@ -69,20 +70,37 @@ export function TalkRole({
           {headerRight}
         </View>
 
-        <InfoBox Icon={info.Icon} text={info.text} subText={info.subText} />
+        {firstStep && (
+          <View style={styles.sectionTitle}>
+            <AppText variant="titleIntro" style={styles.label}>
+              {firstStep.label}
+            </AppText>
+            <AppText variant="small" style={styles.hint}>
+              {firstStep.text}
+            </AppText>
+          </View>
+        )}
 
         <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <AppText variant="titleIntro" style={styles.label}>
-              {sectionLabel}
-            </AppText>
-            {sectionHint && (
-              <AppText variant="titleIntro" style={styles.hint}>
-                {sectionHint}
+          <View style={styles.sectionTitle}>
+            <View style={styles.sectionHeader}>
+              <AppText variant="titleIntro" style={styles.label}>
+                {sectionLabel}
+              </AppText>
+              {sectionHint && (
+                <AppText variant="titleIntro" style={styles.hint}>
+                  {sectionHint}
+                </AppText>
+              )}
+            </View>
+            {sectionText && (
+              <AppText variant="small" style={styles.hint}>
+                {sectionText}
               </AppText>
             )}
           </View>
           {boxed ? <View style={styles.box}>{children}</View> : children}
+          {footer}
         </View>
 
         {switchLabel && (
@@ -101,10 +119,10 @@ export function TalkRole({
         disabled={mainDisabled}
         accessibilityRole="button"
       >
-        <MainIcon width={18} height={18} color={colors.yellow} fill={colors.yellow} />
         <AppText variant="heroButtonText" style={styles.buttonText}>
           {mainLabel}
         </AppText>
+        {mainArrow && <ChevronSvg width={18} height={18} color={colors.yellow} />}
       </Pressable>
     </View>
   );
@@ -112,27 +130,18 @@ export function TalkRole({
 
 const styles = StyleSheet.create({
   screen: {
-    gap: 16, // space between the blocks, as on the prepare step
+    gap: 24, // space between the blocks, as on the prepare step
   },
   role: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-  },
-  roleIcon: {
-    width: 26,
-    height: 26,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 13,
-    backgroundColor: colors.forest,
+    gap: 6, // as in the "Decide on the roles together." hint
   },
   label: {
-    letterSpacing: 1,
     color: colors.ink900,
   },
   card: {
-    gap: 24, // space between the top row, the info box and the section
+    gap: 24, // space between the top row and the section
     padding: 20,
     borderRadius: 26,
     backgroundColor: colors.white,
@@ -155,6 +164,9 @@ const styles = StyleSheet.create({
   },
   section: {
     gap: 12, // space between the label and the box
+  },
+  sectionTitle: {
+    gap: 4, // space between the label and the line under it
   },
   sectionHeader: {
     flexDirection: 'row',

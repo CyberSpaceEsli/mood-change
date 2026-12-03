@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     gap: 5, // space between the text lines
   },
   text: {
-    marginTop: 6, // extra space below the question (11px in total)
+    marginTop: 6,
   },
   button: {
     width: 102,

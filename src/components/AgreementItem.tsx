@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import BookmarkSvg from '../../assets/icons/bookmark.svg';
+import SpeechBubbleCheckSvg from '../../assets/icons/speech-bubble-check.svg';
 import ChevronSvg from '../../assets/icons/chevron-right.svg';
 
 import { AppText } from '@/components/AppText';
@@ -17,7 +18,7 @@ export function AgreementItem({ text, topic, date, onPress }: AgreementItemProps
   return (
     <Pressable style={styles.card} onPress={onPress} accessibilityRole="button">
       <View style={styles.iconBox}>
-        <BookmarkSvg width={18} height={18} color={colors.ink900} />
+      <SpeechBubbleCheckSvg width={18} height={18} color={colors.ink900} />
       </View>
       <View style={styles.texts}>
         <AppText variant="stepTitle">{text}</AppText>

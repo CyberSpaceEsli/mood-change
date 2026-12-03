@@ -32,17 +32,17 @@ export function TalkTopicForm({ values, onChange, onSpeaker, onListener }: TalkT
 
   return (
     <View style={styles.form}>
-      <InputCard Icon={PinSvg} title="Topic" subText="Agree on one neutral topic.">
+      <InputCard Icon={PinSvg} title="Topic" subText="Choose one neutral topic.">
         <TextField
           value={topic}
           onChangeText={(text) => onChange({ ...values, topic: text })}
-          placeholder={'e.g. We haven’t planned a weekend together this month.'}
+          placeholder={'e.g. Party at Sam\'s place.'}
         />
       </InputCard>
 
       <InputCard Icon={FeedbackSvg} title="My wish" subText="A wish is not a demand.">
         {!noWish && (
-          <TextField value={wish} onChangeText={(text) => onChange({ ...values, wish: text })} placeholder="I wish that we..." />
+          <TextField value={wish} onChangeText={(text) => onChange({ ...values, wish: text })} placeholder="e.g. I wish that I won't feel left out at social events, as it made me feel isolated." />
         )}
         <Pressable
           style={styles.checkRow}
@@ -55,21 +55,18 @@ export function TalkTopicForm({ values, onChange, onSpeaker, onListener }: TalkT
         </Pressable>
       </InputCard>
 
-      <InfoBox
+      {/* <InfoBox
         Icon={WindSvg}
         text="Calm rule"
-        subText="If emotions run high, pause for a calm."
-      />
+        subText="If emotions run high, use calm."
+      /> */}
 
       <View style={styles.roles}>
         <View style={styles.rolesIntro}>
-          <AppText variant="titleIntro" style={styles.label}>
-            START TALK
-          </AppText>
           <View style={styles.hint}>
-            <InfoSvg width={14} height={14} color={colors.ink600} />
-            <AppText variant="titleIntro" style={styles.hintText}>
-              Decide on the roles together.
+            <InfoSvg width={14} height={14} color={colors.ink900} />
+            <AppText variant="label" style={styles.hintText}>
+              Decide on the roles.
             </AppText>
           </View>
         </View>
@@ -82,7 +79,7 @@ export function TalkTopicForm({ values, onChange, onSpeaker, onListener }: TalkT
 
 const styles = StyleSheet.create({
   form: {
-    gap: 16, // space between the cards
+    gap: 24, // space between the cards
   },
   checkRow: {
     flexDirection: 'row',
@@ -105,6 +102,6 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   hintText: {
-    color: colors.ink600,
+    color: colors.ink900,
   },
 });
