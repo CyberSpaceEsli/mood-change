@@ -18,7 +18,7 @@ export function TalkListener({ onSwitch, onSettle }: TalkListenerProps) {
       info={{
         Icon: WindSvg,
         text: 'Calm rule,',
-        subText: 'If emotions run high, use calm options.',
+        subText: 'If emotions run high, use calm.',
       }}
       firstStep={{ label: '1. LISTEN PEACEFULLY', text: 'Don’t interrupt or judge the wish.' }}
       sectionLabel="2. MIRROR THE WISH"

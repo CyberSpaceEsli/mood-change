@@ -23,7 +23,7 @@ export function TalkSpeaker({ wish, onSwitch, onSettle }: TalkSpeakerProps) {
       info={{
         Icon: WindSvg,
         text: 'Calm rule,',
-        subText: 'If emotions run high, use calm options.',
+        subText: 'If emotions run high, use calm.',
       }}
       sectionLabel="1. SPEAK OUT YOUR WISH"
       sectionText="Share it calmly and without blame."
