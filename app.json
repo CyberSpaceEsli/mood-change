@@ -3,13 +3,17 @@
     "name": "mood-change",
     "scheme": "moodchange",
     "slug": "mood-change",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "backgroundColor": "#FDFCF6",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "org.swf.app.rain",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -34,6 +38,17 @@
       ],
       "expo-font",
       "expo-audio"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "c4410fdf-a743-4e99-9599-ad1712c7584c"
+      }
+    },
+    "owner": "1ohr"
   }
 }
