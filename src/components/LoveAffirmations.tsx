@@ -5,10 +5,10 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { SoundCard } from '@/components/SoundCard';
 
-const DURATION = 15; // shown length of the soundtrack in seconds
+const DURATION = 16.8; // shown length of the soundtrack in seconds
 
 export function LoveAffirmations() {
-  const player = useAudioPlayer(require('../../assets/audio/love-affirmations.m4a'));
+  const player = useAudioPlayer(require('../../assets/audio/love-affirmations-1.m4a'));
   const status = useAudioPlayerStatus(player);
 
   // Play even when the iPhone's silent switch is on.
