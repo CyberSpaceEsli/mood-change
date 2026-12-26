@@ -22,12 +22,14 @@ export function TabBar() {
   return (
     <View style={styles.bar}>
       {items.map(({ label, Icon, href }) => {
-        const isActive = pathname === href || (href === '/content' && pathname === '/talk'); // the talk screen belongs to Content
+        const isFeedbackCard = href === '/feedback' && pathname.startsWith('/feedback/'); // writing a new card
+        const isActive = pathname === href || isFeedbackCard || (href === '/content' && pathname === '/talk'); // the talk screen belongs to Content
         return (
           <Pressable
             key={label}
             onPress={() => {
-              if (pathname !== href) router.replace(href); // do not restart the screen that is already open
+              if (isFeedbackCard) router.dismissTo(href); // back to the list below it
+              else if (pathname !== href) router.replace(href); // do not restart the screen that is already open
             }}
             style={styles.slot}
           >
