@@ -15,7 +15,6 @@ type TalkRoleProps = {
   Icon: FC<SvgProps>; // role icon in the big circle
   headerRight?: ReactNode; // next to the big circle, e.g. the timer
   info?: { Icon: FC<SvgProps>; text: string; subText: string }; // without it there is no info box
-  firstStep?: { label: string; text: string }; // heading and line before the section
   sectionLabel: string;
   sectionHint?: string; // small text on the right of the section label
   sectionText?: string; // line under the section label
@@ -36,7 +35,6 @@ export function TalkRole({
   Icon,
   headerRight,
   info,
-  firstStep,
   sectionLabel,
   sectionHint,
   sectionText,
@@ -69,17 +67,6 @@ export function TalkRole({
           </View>
           {headerRight}
         </View>
-
-        {firstStep && (
-          <View style={styles.sectionTitle}>
-            <AppText variant="titleIntro" style={styles.label}>
-              {firstStep.label}
-            </AppText>
-            <AppText variant="small" style={styles.hint}>
-              {firstStep.text}
-            </AppText>
-          </View>
-        )}
 
         <View style={styles.section}>
           <View style={styles.sectionTitle}>

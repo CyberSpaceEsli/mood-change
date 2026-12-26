@@ -1,5 +1,5 @@
-import { ComingSoon } from '@/components/ComingSoon';
+import { CalmJourney } from '@/components/CalmJourney';
 
 export default function CalmScreen() {
-  return <ComingSoon />;
+  return <CalmJourney />;
 }

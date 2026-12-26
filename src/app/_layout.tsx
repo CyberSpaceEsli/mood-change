@@ -20,6 +20,7 @@ import { StyleSheet, View } from 'react-native';
 import { LoadingScreen } from '@/components/LoadingScreen';
 import { colors } from '@/constants/theme';
 import { AgreementsProvider } from '@/context/AgreementsContext';
+import { FeedbackCardsProvider } from '@/context/FeedbackCardsContext';
 
 // Keep the splash screen visible until the fonts are ready.
 SplashScreen.preventAutoHideAsync();
@@ -49,6 +50,7 @@ export default function RootLayout() {
 
   return (
     <AgreementsProvider>
+    <FeedbackCardsProvider>
     <View style={styles.root}>
       <Stack
         screenOptions={{
@@ -61,7 +63,8 @@ export default function RootLayout() {
         {/* the TabBar screens switch without a slide */}
         <Stack.Screen name="done" options={{ gestureEnabled: false, animation: 'slide_from_right', animationTypeForReplace: 'push' }} />
         <Stack.Screen name="index" options={{ animation: 'none' }} />
-        <Stack.Screen name="feedback" options={{ animation: 'none' }} />
+        <Stack.Screen name="feedback/index" options={{ animation: 'none' }} />
+        <Stack.Screen name="feedback/new" options={{ animation: 'fade' }} />
         <Stack.Screen name="content" options={{ animation: 'none' }} />
         <Stack.Screen name="talk" options={{ animation: 'none' }} />
         <Stack.Screen name="calm" options={{ animation: 'none' }} />
@@ -69,6 +72,7 @@ export default function RootLayout() {
       <StatusBar style="dark" />
       {showLoading && <LoadingScreen onFinish={() => setShowLoading(false)} />}
     </View>
+    </FeedbackCardsProvider>
     </AgreementsProvider>
   );
 }
