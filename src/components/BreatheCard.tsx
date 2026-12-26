@@ -10,7 +10,8 @@ import { AppText } from '@/components/AppText';
 import { colors } from '@/constants/theme';
 
 const BREATHS = 3;
-const PHASE_MS = 4000; // one breath in or out
+const IN_MS = 4000; // breathing in
+const OUT_MS = 6000; // breathing out, longer to calm down
 const SUN_SMALL = 0.6;
 const SUN_BIG = 1.1;
 
@@ -43,7 +44,7 @@ export function BreatheCard({ onPlay }: BreatheCardProps) {
     setPhase('in');
     animation.current = Animated.timing(scale, {
       toValue: SUN_BIG,
-      duration: PHASE_MS,
+      duration: IN_MS,
       easing: Easing.inOut(Easing.ease),
       useNativeDriver: true,
     });
@@ -52,7 +53,7 @@ export function BreatheCard({ onPlay }: BreatheCardProps) {
       setPhase('out');
       animation.current = Animated.timing(scale, {
         toValue: SUN_SMALL,
-        duration: PHASE_MS,
+        duration: OUT_MS,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       });
