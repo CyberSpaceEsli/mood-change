@@ -26,7 +26,9 @@ export function TabBar() {
         return (
           <Pressable
             key={label}
-            onPress={() => router.replace(href)}
+            onPress={() => {
+              if (pathname !== href) router.replace(href); // do not restart the screen that is already open
+            }}
             style={styles.slot}
           >
             <View style={[styles.item, isActive && styles.itemActive]}>
