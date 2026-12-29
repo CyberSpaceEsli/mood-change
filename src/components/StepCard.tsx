@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
   card: {
     flexBasis: '40%', // 2 equal cards per row: 175px wide on a 390px-wide phone
     flexGrow: 1,
-    height: 120,
+    minHeight: 120, // grows with the text size set on the phone
     gap: 4,
     paddingVertical: 12, // reduced so letter, title and 2 text lines fit in 120px
     paddingHorizontal: 16,

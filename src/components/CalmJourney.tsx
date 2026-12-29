@@ -172,6 +172,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     flexDirection: 'row',
+    flexWrap: 'wrap', // the two buttons go below each other when the text is too large
     justifyContent: 'center',
     gap: 12,
   },

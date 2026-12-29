@@ -45,7 +45,7 @@ export function EmotionOption({ onChange }: EmotionOptionProps) {
           style={[styles.option, isChecked && styles.optionChecked]}
         >
           <CheckBox checked={isChecked} size={26} radius={6} />
-          <AppText variant="label" numberOfLines={1} style={styles.text}>
+          <AppText variant="label" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={styles.text}>
             {emotion}
           </AppText>
         </Pressable>
@@ -58,7 +58,7 @@ export function EmotionOption({ onChange }: EmotionOptionProps) {
             <Path d="M6 1.5v9M1.5 6h9" stroke={colors.forest} strokeWidth={1.6} strokeLinecap="round" />
           </Svg>
         </View>
-        <AppText variant="label" style={[styles.text, { color: colors.forest }]}>
+        <AppText variant="label" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.text, { color: colors.forest }]}>
           Other...
         </AppText>
       </Pressable>
@@ -71,7 +71,7 @@ export function EmotionOption({ onChange }: EmotionOptionProps) {
         style={[styles.option, styles.optionChecked]}
       >
         <CheckBox checked size={26} radius={6} />
-        <AppText variant="label" numberOfLines={1} style={styles.text}>
+        <AppText variant="label" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={styles.text}>
           {other}
         </AppText>
       </Pressable>

@@ -6,11 +6,11 @@ import { colors } from '@/constants/theme';
 
 const CIRCLE = 230; // same size as the picture on the ComingSoon screen
 
-export function WishCircle() {
+export function WishCircle({ size = CIRCLE }: { size?: number }) {
   return (
     <View style={styles.shadow}>
-      <View style={styles.circle}>
-        <WishScene width={CIRCLE - 2} height={CIRCLE - 2} />
+      <View style={[styles.circle, { width: size, height: size }]}>
+        <WishScene width={size - 2} height={size - 2} />
       </View>
     </View>
   );
@@ -26,8 +26,6 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   circle: {
-    width: CIRCLE,
-    height: CIRCLE,
     borderRadius: CIRCLE / 2,
     overflow: 'hidden',
     borderWidth: 1,
