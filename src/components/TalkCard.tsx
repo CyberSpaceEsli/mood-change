@@ -21,7 +21,7 @@ export function TalkCard({ onStart }: TalkCardProps) {
          <AppText variant="heroIntro">CONTENT · 3 STEPS</AppText>
         <AppText variant="heroQuestion">{'Ready to talk\nit through?'}</AppText>
         <AppText variant="heroText" style={styles.text}>
-          {'Topic · Talk · Agree.\n With in 10 minutes.'}
+          {'Topic · Talk · Agree.\nWithin 10 minutes.'}
         </AppText>
       </View>
 
@@ -36,7 +36,7 @@ export function TalkCard({ onStart }: TalkCardProps) {
 
 const styles = StyleSheet.create({
   card: {
-    height: 238,
+    minHeight: 238, // grows with the text size set on the phone
     overflow: 'hidden',
     alignItems: 'flex-start', // the button is only as wide as its content
     gap: 13, // space between the text and the button, as in the HeroCard
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   bubbles: {
     position: 'absolute', // right part of the card only, clear of the texts
     top: 22,
-    bottom: 38, // same height as before, moved up
+    height: 176, // fixed, so the bubbles do not grow when the text makes the card taller
     right: 34,
     width: '40%',
   },
@@ -67,8 +67,9 @@ const styles = StyleSheet.create({
     color: colors.ink600,
   },
   button: {
-    width: 132,
-    height: 48,
+    minWidth: 132,
+    minHeight: 48, // grows with the text size set on the phone
+    paddingHorizontal: 16,
     borderRadius: 20,
     backgroundColor: colors.forest,
     borderWidth: 1,

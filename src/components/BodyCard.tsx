@@ -47,7 +47,7 @@ export function BodyCard({ onChange }: BodyCardProps) {
           style={[styles.option, isChecked && styles.optionChecked]}
         >
           <CheckBox checked={isChecked} size={22} radius={6} checkedBackground={colors.white} checkedBorderColor={colors.forest} />
-          <AppText variant="label" numberOfLines={1} style={styles.text}>
+          <AppText variant="label" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={styles.text}>
             {part}
           </AppText>
         </Pressable>
@@ -60,7 +60,7 @@ export function BodyCard({ onChange }: BodyCardProps) {
             <Path d="M6 1.5v9M1.5 6h9" stroke={colors.forest} strokeWidth={1.6} strokeLinecap="round" />
           </Svg>
         </View>
-        <AppText variant="label" style={[styles.text, { color: colors.forest }]}>
+        <AppText variant="label" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.text, { color: colors.forest }]}>
           Other...
         </AppText>
       </Pressable>
@@ -73,7 +73,7 @@ export function BodyCard({ onChange }: BodyCardProps) {
         style={[styles.option, styles.optionChecked]}
       >
         <CheckBox checked size={22} radius={6} checkedBackground={colors.white} checkedBorderColor={colors.forest} />
-        <AppText variant="label" numberOfLines={1} style={styles.text}>
+        <AppText variant="label" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={styles.text}>
           {other}
         </AppText>
       </Pressable>

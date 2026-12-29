@@ -36,7 +36,7 @@ export function HeroCard() {
 
 const styles = StyleSheet.create({
   card: {
-    height: 238,
+    minHeight: 238, // grows with the text size set on the phone
     backgroundColor: colors.heroBackground,
     borderRadius: 26,
     boxShadow: '0px 4px 12px 1px rgba(27, 58, 64, 0.04)', // Ink 900 at 4%, spread 1
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden', // clips the SVG to the rounded corners
   },
   content: {
-    flex: 1,
+    flexGrow: 1, // fills the card, and makes it taller when the text needs more room
     paddingTop: 25,
     paddingBottom: 12, // button sits closer to the bottom
     paddingHorizontal: 24,
@@ -67,8 +67,9 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   button: {
-    width: 102,
-    height: 48,
+    minWidth: 102,
+    minHeight: 48, // grows with the text size set on the phone
+    paddingHorizontal: 16,
     borderRadius: 20,
     backgroundColor: colors.forest,
     borderWidth: 1,

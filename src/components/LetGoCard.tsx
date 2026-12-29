@@ -162,7 +162,7 @@ export function LetGoCard({ title, subtext, label, quote }: LetGoCardProps) {
         })}
         <View style={styles.texts}>
           <AppText variant="heroIntro">{label}</AppText>
-          <AppText variant="heading">{`“${quote}”`}</AppText>
+          <AppText variant="heading" maxFontSizeMultiplier={1.2} /* stays clear of the play button */>{`“${quote}”`}</AppText>
         </View>
         {!playing && (
           <Pressable onPress={play} accessibilityRole="button" accessibilityLabel="Play" style={styles.play}>

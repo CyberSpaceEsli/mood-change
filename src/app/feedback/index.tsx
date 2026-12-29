@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { FlatList, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import PlusSvg from '../../../assets/icons/plus.svg';
 
@@ -16,26 +16,27 @@ const createCard = () => router.push('/feedback/new');
 
 export default function FeedbackScreen() {
   const { cards } = useFeedbackCards();
-  const { width } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
+  const isCompact = height / fontScale < 600; // small phone with larger text: a smaller picture keeps the button in view
 
   if (cards.length === 0) {
     return (
       <View style={styles.screen}>
-        <View style={styles.header}>
+        <ScrollView contentContainerStyle={styles.emptyScreen} alwaysBounceVertical={false}>
           <AppHeader />
-        </View>
-        <View style={styles.empty}>
-          <WishCircle />
-          <View style={styles.emptyTexts}>
-            <AppText variant="heroQuestion" style={styles.centered}>
-              {'Feedback\non your mind?'}
-            </AppText>
-            <AppText variant="body" style={[styles.centered, styles.subText]}>
-              {'Write a feedback card first, then choose\na good moment to share it.'}
-            </AppText>
+          <View style={[styles.empty, isCompact && styles.emptyCompact]}>
+            <WishCircle size={isCompact ? 150 : undefined} />
+            <View style={styles.emptyTexts}>
+              <AppText variant="heroQuestion" style={styles.centered}>
+                {'Feedback\non your mind?'}
+              </AppText>
+              <AppText variant="body" style={[styles.centered, styles.subText]}>
+                {'Write a feedback card first, then choose\na good moment to share it.'}
+              </AppText>
+            </View>
+            <FeedbackButton label="Create a card" Icon={PlusSvg} onPress={createCard} />
           </View>
-          <FeedbackButton label="Create a card" Icon={PlusSvg} onPress={createCard} />
-        </View>
+        </ScrollView>
         <TabBar />
       </View>
     );
@@ -74,16 +75,19 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
   },
-  header: {
+  emptyScreen: {
+    flexGrow: 1, // fills the screen, and scrolls when the text needs more room
     paddingHorizontal: spacing.screen,
   },
   empty: {
-    flex: 1,
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center', // centred between the header and the TabBar
     gap: 32,
     paddingBottom: 100, // room for the floating TabBar
-    paddingHorizontal: spacing.screen,
+  },
+  emptyCompact: {
+    gap: 16,
   },
   emptyTexts: {
     alignItems: 'center',

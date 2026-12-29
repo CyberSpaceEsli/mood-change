@@ -41,6 +41,8 @@ export function TabBar() {
                 fill={isActive ? colors.forestIcon : "none"}
               />
               <AppText
+                numberOfLines={1}
+                maxFontSizeMultiplier={1.2} // the bar keeps its size, like the tab bar of iOS itself
                 variant={isActive ? "linkActive" : "link"}
                 style={{ color: isActive ? colors.ink900 : colors.ink600 }}
               >
@@ -73,11 +75,12 @@ const styles = StyleSheet.create({
   },
   item: {
     width: 86, // same box size for active and inactive
+    maxWidth: "100%", // never wider than its slot on a small phone
     alignItems: "center", // icon centered above its text
     justifyContent: "center", // icon + text centered vertically in the box
     gap: 4,
     height: 54,
-    paddingHorizontal: 12,
+    paddingHorizontal: 4, // room for the longest label at a larger text size
     borderRadius: 20,
     borderWidth: 1,
     borderColor: "transparent", // same height as the active box
